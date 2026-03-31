@@ -28,10 +28,3 @@ You can also run:
 ```npm run clean-db-win``` to delete the database on Windows before rebuilding it for a fresh start
 
 
-
-##### Creating database tables #####
-
-* All database tables should created by modifying the db_schema.sql 
-* This allows us to review and recreate your database simply by running ```npm run build-db```
-* Do NOT create or alter database tables through other means
-
