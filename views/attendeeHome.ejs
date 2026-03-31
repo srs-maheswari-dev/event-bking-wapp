@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendee Home Page</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-primary p-3">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Event Booking</a>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <h1 class="text-primary mb-4">Attendee Home Page</h1>
+
+    <!-- Site Info -->
+    <div class="card p-4 shadow-sm mb-5">
+        <h2 class="h4"><%= site.name %></h2>
+        <p class="text-muted"><%= site.description %></p>
+    </div>
+
+    <!-- Published Events -->
+    <div>
+        <h3 class="text-secondary">Available Events</h3>
+        <% if (events.length === 0) { %>
+            <p class="text-muted">No events currently available.</p>
+        <% } else { %>
+            <ul class="list-group">
+                <% events.forEach(event => { %>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong><%= event.title %></strong><br>
+                            <small class="text-muted">Published: <%= event.published_at %></small>
+                        </div>
+                        <a href="/attendee/event/<%= event.id %>" class="btn btn-outline-primary btn-sm">View</a>
+                    </li>
+                <% }) %>
+            </ul>
+        <% } %>
+    </div>
+</div>
+
+</body>
+</html>

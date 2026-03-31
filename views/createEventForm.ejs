@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Event</title>
+  <link rel="stylesheet" href="/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <h1 class="mb-4 text-primary">Create New Event</h1>
+
+    <form action="/organiser/create-event" method="POST">
+      <div class="mb-3">
+        <label class="form-label">Event Title</label>
+        <input type="text" class="form-control" name="title" value="<%= event.title %>" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Event Description</label>
+        <textarea class="form-control" name="description" required><%= event.description %></textarea>
+      </div>
+
+      <h5 class="mt-4">Member Slots</h5>
+      <div class="mb-3">
+        <label class="form-label">Remaining</label>
+        <input type="number" class="form-control" name="memberRemaining" value="<%= event.memberRemaining %>" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Price (optional)</label>
+        <input type="number" class="form-control" step="0.01" name="memberPrice" value="<%= event.memberPrice %>">
+      </div>
+
+      <h5>Public Slots</h5>
+      <div class="mb-3">
+        <label class="form-label">Remaining</label>
+        <input type="number" class="form-control" name="publicRemaining" value="<%= event.publicRemaining %>" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Price (optional)</label>
+        <input type="number" class="form-control" step="0.01" name="publicPrice" value="<%= event.publicPrice %>">
+      </div>
+
+      <button type="submit" class="btn btn-success">Save as Draft</button>
+      <a href="/organiser/home" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Organiser Home</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Event Manager</a>
+            <div class="collapse navbar-collapse justify-content-end">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home Page</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/organiser/settings">Site Settings</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/organiser/create-event">Create New Event</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="container py-5">
+        <h1 class="text-primary mb-4">Organiser Home Page</h1>
+
+        <!-- Site Info -->
+        <div class="card p-4 shadow-sm mb-5">
+            <h2 class="h4"><%= site.name %></h2>
+            <p class="text-muted"><%= site.description %></p>
+        </div>
+
+<!-- Draft Events -->
+<div class="mb-5">
+    <h3 class="text-secondary">Draft Events</h3>
+    <% if (draftEvents.length === 0) { %>
+        <p class="text-muted">No draft events found.</p>
+    <% } else { %>
+        <div class="row">
+            <% draftEvents.forEach(event => { %>
+                <div class="col-md-6">
+                    <div class="card mb-3 p-3 shadow-sm">
+                        <h5><%= event.title %></h5>
+                        <p><%= event.description %></p>
+                        <p>Member Slots: <%= event.memberSlots %>, Public Slots: <%= event.publicSlots %></p>
+                        <p class="text-muted">Created: <%= event.created_at %></p>
+
+                        <div class="d-flex gap-2 mt-2">
+                            <form action="/organiser/publish-event/<%= event.id %>" method="POST">
+                                <button class="btn btn-success btn-sm">Publish</button>
+                            </form>
+                            <form action="/organiser/delete-event/<%= event.id %>" method="POST">
+                                <button class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    <% } %>
+</div>
+
+<!-- Published Events -->
+<div>
+    <h3 class="text-secondary">Published Events</h3>
+    <% if (publishedEvents.length === 0) { %>
+        <p class="text-muted">No published events yet.</p>
+    <% } else { %>
+        <div class="row">
+            <% publishedEvents.forEach(event => { %>
+                <div class="col-md-6">
+                    <div class="card mb-3 p-3 shadow-sm">
+                        <h5><%= event.title %></h5>
+                        <p><%= event.description %></p>
+                        <p>Member Slots: <%= event.memberSlots %>, Public Slots: <%= event.publicSlots %></p>
+                        <p class="text-muted">Published: <%= event.published_at %></p>
+
+                        <div class="d-flex gap-2 mt-2">
+                            <form action="/organiser/delete-event/<%= event.id %>" method="POST">
+                                <button class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    <% } %>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Site Settings</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+    <h1>Site Settings</h1>
+    <form action="/organiser/settings" method="POST">
+        <div class="mb-3">
+            <label for="name" class="form-label">Site Name</label>
+            <input type="text" class="form-control" id="name" name="name" value="<%= site.name %>" required>
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">Site Description</label>
+            <textarea class="form-control" id="description" name="description" rows="3" required><%= site.description %></textarea>
+        </div>
+        <input type="hidden" name="id" value="<%= site.id %>">
+        <button type="submit" class="btn btn-primary">Update Settings</button>
+        <a href="/organiser/home" class="btn btn-secondary">Back to Home</a>
+    </form>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendee Event Page</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+    <h1 class="text-primary mb-4">Attendee Event Page</h1>
+
+    <div class="card p-4 shadow-sm mb-4">
+        <h2><%= event.title %></h2>
+        <p class="text-muted"><%= event.description %></p>
+
+        <% if (slots.member || slots.public) { %>
+        <form action="/attendee/event/<%= event.id %>/book" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Your Name</label>
+                <input type="text" name="attendeeName" class="form-control" required>
+            </div>
+
+            <% if (slots.member) { %>
+            <div class="mb-3">
+                <label>Member Tickets ($<%= slots.member.price %>) - <%= slots.member.remaining_quantity %> available</label>
+                <input type="number" name="memberQty" min="0" max="<%= slots.member.remaining_quantity %>" class="form-control">
+            </div>
+            <% } %>
+
+            <% if (slots.public) { %>
+            <div class="mb-3">
+                <label>Public Tickets ($<%= slots.public.price %>) - <%= slots.public.remaining_quantity %> available</label>
+                <input type="number" name="publicQty" min="0" max="<%= slots.public.remaining_quantity %>" class="form-control">
+            </div>
+            <% } %>
+
+            <button type="submit" class="btn btn-success">Book</button>
+            <a href="/attendee/home" class="btn btn-secondary ms-2">Back</a>
+        </form>
+        <% } else { %>
+            <p class="text-danger">No tickets available for booking.</p>
+            <a href="/attendee/home" class="btn btn-secondary">Back</a>
+        <% } %>
+    </div>
+</div>
+
+</body>
+</html>
